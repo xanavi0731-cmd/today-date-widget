@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>今日の日付ウィジェット</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      font-size: 24px;
+      text-align: center;
+      margin: 0;
+      padding: 10px;
+      background: transparent;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div id="date"></div>
+
+  <script>
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      return `${y}年${m.toString().padStart(2,'0')}月${d.toString().padStart(2,'0')}日`;
+    }
+
+    document.getElementById('date').textContent = formatDate(new Date());
+  </script>
+</body>
+</html>
